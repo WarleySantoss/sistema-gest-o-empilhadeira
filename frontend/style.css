@@ -1,0 +1,443 @@
+/* frontend/style.css - VERSÃO ATUALIZADA COM PALETA WEG E LOGO */
+
+/* --- Variáveis de Cores WEG --- */
+:root {
+    --weg-blue-dark: #004d9c;   /* Azul escuro principal da WEG */
+    --weg-blue-medium: #007bff; /* Azul médio, bom para botões */
+    --weg-blue-light: #e0f2ff;  /* Azul bem claro, para fundos ou destaques suaves */
+    --weg-gray-dark: #343a40;   /* Cinza escuro para textos */
+    --weg-gray-medium: #6c757d; /* Cinza médio para botões secundários */
+    --weg-gray-light: #f8f9fa;  /* Cinza super claro para backgrounds */
+    --weg-red: #dc3545;         /* Vermelho para erros/alertas/urgência */
+    --weg-green: #28a745;       /* Verde para sucesso */
+}
+
+/* --- Estilos Gerais --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--weg-gray-light);
+    color: var(--weg-gray-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: var(--weg-blue-dark);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+/* --- Navegação Principal (main-nav) --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--weg-blue-light); /* Borda mais destacada */
+    flex-wrap: wrap; /* Garante que o menu quebre linha em telas pequenas */
+    gap: 15px; /* Espaçamento entre itens e info de usuário */
+}
+
+.main-nav .nav-links { /* Novo container para os links de navegação */
+    display: flex;
+    gap: 10px; /* Espaçamento entre os links */
+    align-items: center;
+}
+
+/* Estilo da logo na navegação */
+.main-nav .logo img {
+    height: 40px; /* Tamanho da logo */
+    margin-right: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--weg-blue-dark);
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+.main-nav a:hover {
+    background-color: var(--weg-blue-light);
+    color: var(--weg-blue-dark);
+}
+.main-nav a.active {
+    background-color: var(--weg-blue-dark);
+    color: white;
+}
+
+.nav-user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#user-display {
+    font-weight: 600;
+    color: var(--weg-gray-dark);
+}
+
+#logout-btn {
+    padding: 8px 15px;
+    background-color: var(--weg-gray-medium);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+#logout-btn:hover {
+    background-color: #5a6268;
+}
+
+/* --- Formulários (Geral) --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--weg-gray-dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1em;
+    box-sizing: border-box; /* Garante que padding não estoure a largura */
+}
+
+button[type="submit"], .concluir-btn, .cancelar-btn, .delete-user-btn {
+    padding: 12px 25px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1.1em;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button[type="submit"] {
+    background-color: var(--weg-blue-dark);
+    margin-top: 10px;
+    width: 100%; /* Ocupa a largura total no formulário de despacho */
+}
+button[type="submit"]:hover {
+    background-color: #003a7a; /* Tom mais escuro no hover */
+    transform: translateY(-1px);
+}
+
+.status-message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+}
+.status-message.success {
+    background-color: #d4edda;
+    color: var(--weg-green);
+    border: 1px solid #c3e6cb;
+}
+.status-message.error {
+    background-color: #f8d7da;
+    color: var(--weg-red);
+    border: 1px solid #f5c6cb;
+}
+
+
+/* --- Estilos Aprimorados para os Cards de Demanda (Monitor Empilhadeira) --- */
+#lista-demandas {
+    background-color: transparent; /* Certifica que o fundo da lista não atrapalhe */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaçamento entre os cards */
+}
+
+.demanda-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    background-color: #ffffff;
+    border-left: 6px solid;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease-in-out;
+    flex-wrap: wrap;
+}
+
+.demanda-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.demanda-item.normal {
+    border-left-color: var(--weg-blue-medium);
+}
+.demanda-item.urgente {
+    border-left-color: var(--weg-red);
+    background-color: #fff8f8; /* Fundo rosa bem suave */
+}
+
+.demanda-item .info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: 20px; /* Espaço para os botões */
+}
+
+.demanda-item .info p {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.demanda-item .info p strong {
+    color: var(--weg-gray-dark);
+}
+
+.demanda-item .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Espaçamento menor entre a hora e os botões */
+    flex-shrink: 0; /* Garante que não vai encolher */
+}
+
+.horario {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--weg-gray-dark);
+}
+.demanda-item.urgente .horario {
+    color: var(--weg-red);
+}
+
+.concluir-btn {
+    background-color: var(--weg-blue-medium);
+}
+.concluir-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.cancelar-btn {
+    background-color: var(--weg-gray-medium);
+}
+.cancelar-btn:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+
+/* --- Estilos da Tabela de Histórico e Admin --- */
+.historico-table, .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden; /* Garante cantos arredondados */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.historico-table th, .user-table th {
+    background-color: var(--weg-blue-dark);
+    color: white;
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+.historico-table td, .user-table td {
+    border-bottom: 1px solid #e9ecef;
+    padding: 12px;
+    vertical-align: middle; /* Alinha o conteúdo verticalmente */
+}
+.historico-table tr:nth-child(even), .user-table tr:nth-child(even) {
+    background-color: #f6f9fc;
+}
+.historico-table tr:hover, .user-table tr:hover {
+    background-color: var(--weg-blue-light);
+}
+
+/* --- Tags de Status/Prioridade --- */
+.status-tag, .prioridade-tag {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: white;
+    text-transform: capitalize;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.status-tag.concluido { background-color: var(--weg-green); }
+.status-tag.cancelado { background-color: var(--weg-red); }
+.prioridade-tag.normal { background-color: var(--weg-blue-medium); }
+.prioridade-tag.urgente { background-color: var(--weg-red); }
+
+/* Colore a linha inteira do histórico */
+.historico-table tr.status-cancelado {
+    background-color: #fdeaea; /* Fundo mais claro para cancelado */
+    color: #666;
+}
+.historico-table tr.status-cancelado .status-tag {
+    opacity: 0.8; /* Suaviza um pouco a tag do cancelado */
+}
+
+/* --- Estilos da Página de Login --- */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Usa min-height para garantir que o body seja pelo menos a altura da tela */
+    background-color: var(--weg-blue-dark); /* Fundo azul escuro da WEG */
+}
+
+.login-container {
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center; /* Centraliza o texto e logo */
+}
+
+.login-container h1 {
+    color: var(--weg-blue-dark);
+    margin-top: 0;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.login-container .logo-login {
+    margin-bottom: 30px;
+}
+
+.login-container .logo-login img {
+    max-height: 60px; /* Tamanho da logo no login */
+    width: auto;
+}
+
+.login-container button[type="submit"] {
+    margin-top: 25px;
+    background-color: var(--weg-blue-dark);
+}
+.login-container button[type="submit"]:hover {
+    background-color: #003a7a;
+}
+
+.error-message {
+    color: var(--weg-red);
+    text-align: center;
+    margin-top: 15px;
+    min-height: 20px;
+    font-weight: 500;
+}
+
+/* --- Estilos da Página de Admin --- */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Layout em duas colunas */
+    gap: 30px;
+    margin-top: 20px;
+}
+.admin-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--weg-blue-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.admin-card h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--weg-blue-light);
+    color: var(--weg-blue-dark);
+    font-size: 1.5em;
+}
+.user-table th, .user-table td {
+    padding: 12px;
+}
+.delete-user-btn {
+    background-color: var(--weg-red);
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+.delete-user-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+.message-area {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* --- Responsividade Básica --- */
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: 1fr; /* Em telas menores, o admin vira uma coluna */
+    }
+    .main-nav {
+        flex-direction: column; /* Menu vertical */
+        align-items: flex-start;
+    }
+    .main-nav .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .main-nav .nav-links a, .main-nav .logo {
+        margin-bottom: 10px;
+    }
+    .nav-user-info {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+}
+@media (max-width: 600px) {
+    .demanda-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .demanda-item .meta {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+}
+#change-password-card {
+    margin-top: 30px;
+}

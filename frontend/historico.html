@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/authGuard.js"></script>
+    <title>Histórico de Demandas</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <div class="nav-links">
+                <div class="logo">
+                    <img src="images/weg_logo.png" alt="WEG Logo">
+                </div>
+                <a href="/despacho.html">Lançar Demandas</a>
+                <a href="/empilhadeira.html">Demandas Pendentes</a>
+                <a href="/historico.html" class="active">Histórico</a>
+                <span id="admin-link-placeholder"></span>
+            </div>
+            <div class="nav-user-info">
+                <span id="user-display"></span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </nav>
+
+        <h1>Histórico de Demandas Concluídas</h1>
+
+        <table class="historico-table">
+            <thead>
+                <tr>
+                    <th>Máquina</th>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                    <th>Hora de Finalização</th>
+                </tr>
+            </thead>
+            <tbody id="historico-body"></tbody>
+        </table>
+        <div id="loading-message">Carregando histórico...</div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/historico.js"></script>
+</body>
+</html>

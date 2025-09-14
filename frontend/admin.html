@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/authGuard.js"></script>
+    <title>Admin - Gerenciar Usuários</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <div class="nav-links">
+                <div class="logo"><img src="images/weg_logo.png" alt="WEG Logo"></div>
+                <a href="/despacho.html">Lançar Demandas</a>
+                <a href="/empilhadeira.html">Demandas Pendentes</a>
+                <a href="/historico.html">Histórico</a>
+                <span id="admin-link-placeholder"></span>
+            </div>
+            <div class="nav-user-info">
+                <span id="user-display"></span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </nav>
+
+        <h1>Gerenciar Usuários</h1>
+
+        <div class="admin-layout">
+            <div>
+                <div class="admin-card">
+                    <h2>Criar Novo Usuário</h2>
+                    <form id="create-user-form">
+                        <div class="form-group">
+                            <label for="new-username">Nome de Usuário:</label>
+                            <input type="text" id="new-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">Senha:</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-role">Permissão:</label>
+                            <select id="new-role">
+                                <option value="user" selected>Usuário Padrão</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <button type="submit">Criar Usuário</button>
+                        <div id="create-user-message" class="message-area"></div>
+                    </form>
+                </div>
+
+                <div class="admin-card" id="change-password-card">
+                    <h2>Alterar Minha Senha</h2>
+                    <form id="change-password-form">
+                        <div class="form-group">
+                            <label for="current-password">Senha Atual:</label>
+                            <input type="password" id="current-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password-change">Nova Senha:</label>
+                            <input type="password" id="new-password-change" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirmar Nova Senha:</label>
+                            <input type="password" id="confirm-password" required>
+                        </div>
+                        <button type="submit">Alterar Senha</button>
+                        <div id="change-password-message" class="message-area"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>Usuários Existentes</h2>
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Permissão</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

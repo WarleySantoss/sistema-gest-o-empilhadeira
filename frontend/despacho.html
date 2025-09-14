@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/authGuard.js"></script>
+    <title>Lançamento de Demandas</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav">
+            <div class="nav-links">
+                <div class="logo">
+                    <img src="images/weg_logo.png" alt="WEG Logo">
+                </div>
+                <a href="/despacho.html" class="active">Lançar Demandas</a>
+                <a href="/empilhadeira.html">Demandas Pendentes</a>
+                <a href="/historico.html">Histórico</a>
+                <span id="admin-link-placeholder"></span>
+            </div>
+            <div class="nav-user-info">
+                <span id="user-display"></span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </nav>
+
+        <h1>Lançar Nova Demanda para Empilhadeira</h1>
+        
+        <form id="form-demanda">
+            <div class="form-group">
+                <label for="maquina">Máquina:</label>
+                <select id="maquina" name="maquina" required></select>
+            </div>
+            <div class="form-group">
+                <label for="servico">Serviço:</label>
+                <input type="text" id="servico" name="servico" required placeholder="Digite o serviço a ser realizado">
+            </div>
+            <div class="form-group">
+                <label for="prioridade">Prioridade:</label>
+                <select id="prioridade" name="prioridade" required>
+                    <option value="normal" selected>Normal</option>
+                    <option value="urgente">Urgente</option>
+                </select>
+            </div>
+            <button type="submit">Enviar Demanda</button>
+        </form>
+        <div id="status-message" class="status-message"></div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/despacho.js"></script>
+</body>
+</html>
